@@ -14,34 +14,30 @@ public class Moto extends Vehiculo{
 		else this.combustible = combustible;
 	}
 	
-	public boolean cargarPaquete(Paquete paquete) {
-		if(super.validarPaquete(paquete) == true
-				&& (calcularCombustibleEstimado(paquete.getDistancia()) < combustible)) {
-			this.paquete = paquete;
-			return true;
-		}
-		return false;
+	@Override
+	public boolean validarPaquete(Paquete paquete) {
+		return super.validarPaquete(paquete) && (calcularCombustibleEstimado(paquete.getDistancia()) <= combustible);
 	}
+
 	private double calcularCombustibleEstimado(double dist) {
 		return dist*LITROS_POR_KM;
 	}
+	
 	@Override
 	public boolean entregar() {
-		if(this.paquete==null)
+		if(!super.entregar())
 			return false;
-		
-		paquete=null;
 		combustible-=calcularCombustibleEstimado(paquete.getDistancia());
 		return true;
 	}
 
 	@Override
-	public double getPeso() {
+	public double getPesoMax() {
 		return PESO_MAX_KG;
 	}
 
 	@Override
-	public double getDistancia() {
+	public double getDistanciaMax() {
 		return DISTANCIA_MAX_KM;
 	}
 	

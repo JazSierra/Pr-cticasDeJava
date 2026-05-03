@@ -34,7 +34,7 @@ class MotoTest {
 	}
 
 	@Test
-	void NoAlcanzaLaNasta() {
+	void NoAlcanzaLaNafta() {
 		Paquete p1 = new Paquete(10, 10);
 		Moto m1 = new Moto(0.01);
 

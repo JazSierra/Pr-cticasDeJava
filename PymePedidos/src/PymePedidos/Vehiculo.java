@@ -4,8 +4,8 @@ public abstract class Vehiculo {
 	protected Paquete paquete = null; // protected lo ve EL PADRE Y SUS HIJOS
 	public boolean validarPaquete(Paquete paquete) {
 			return paquete != null
-					&& paquete.getPeso() < getPeso() 
-					&& paquete.getDistancia() < getDistancia() 
+					&& paquete.getPeso() <= getPesoMax() 
+					&& paquete.getDistancia() <= getDistanciaMax() 
 					&& paquete.getPeso() > 0
 					&& paquete.getDistancia() > 0;
 	}
@@ -25,6 +25,8 @@ public abstract class Vehiculo {
 		paquete=null;
 		return true;
 	}
-	public abstract double getPeso();
-	public abstract double getDistancia();
+	
+	public abstract double getPesoMax();
+	
+	public abstract double getDistanciaMax();
 }
